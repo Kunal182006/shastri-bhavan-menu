@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shastri Bhavan - Pure Vegetarian Fine Dining</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0a0a0a;
+            color: #d4af37;
+            overflow-x: hidden;
+        }
+
+        .welcome-screen {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .welcome-screen::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .logo-container {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .restaurant-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4em;
+            font-weight: 700;
+            color: #d4af37;
+            letter-spacing: 8px;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            margin-bottom: 10px;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5); }
+            50% { text-shadow: 0 0 40px rgba(212, 175, 55, 0.8); }
+        }
+
+        .restaurant-subtitle {
+            font-size: 1.1em;
+            letter-spacing: 4px;
+            color: #fff;
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3em;
+            font-style: italic;
+            color: #b8964f;
+            margin-bottom: 50px;
+        }
+
+        .welcome-message {
+            max-width: 600px;
+            text-align: center;
+            line-height: 1.8;
+            color: #e8e8e8;
+            font-size: 1.05em;
+            font-weight: 300;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .welcome-message::before,
+        .welcome-message::after {
+            content: '◆';
+            color: #FFD700;
+            display: block;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 0.8em;
+        }
+
+        .enter-btn {
+            padding: 18px 60px;
+            background: linear-gradient(135deg, #d4af37 0%, #b8964f 100%);
+            color: #0a0a0a;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            letter-spacing: 3px;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .enter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .contact-info-welcome {
+            position: absolute;
+            bottom: 30px;
+            text-align: center;
+            font-size: 0.85em;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        .menu-wrapper {
+            display: none;
+            background: #0a0a0a;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .menu-wrapper.active {
+            display: block;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%);
+            color: #d4af37;
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 2px solid #d4af37;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .header-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 5px;
+        }
+
+        .header-tagline {
+            font-size: 0.9em;
+            letter-spacing: 3px;
+            color: #b8964f;
+            font-weight: 300;
+        }
+
+        .search-container {
+            padding: 20px;
+            background: #1a1a1a;
+            position: sticky;
+            top: 130px;
+            z-index: 99;
+            border-bottom: 1px solid #333;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 2px solid #d4af37;
+            background: #0a0a0a;
+            color: #d4af37;
+            border-radius: 30px;
+            outline: none;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .search-box::placeholder {
+            color: #666;
+        }
+
+        .search-box:focus {
+            border-color: #fff;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .category-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: #1a1a1a;
+            padding: 15px 10px;
+            gap: 10px;
+            border-bottom: 1px solid #333;
+            position: sticky;
+            top: 190px;
+            z-index: 98;
+        }
+
+        .category-tabs::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .category-tabs::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        .category-tabs::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 2px;
+        }
+
+        .category-tab {
+            padding: 12px 24px;
+            background: transparent;
+            border: 1px solid #444;
+            color: #888;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .category-tab.active {
+            background: #d4af37;
+            color: #0a0a0a;
+            border-color: #d4af37;
+            font-weight: 600;
+        }
+
+        .category-tab:hover {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+
+        .menu-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .category-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #141414 100%);
+            border: 1px solid #2a2a2a;
+            border-radius: 0;
+            padding: 40px 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .category-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        .category-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2em;
+            color: #d4af37;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .category-title::after {
+            content: '◆';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #d4af37;
+            font-size: 0.5em;
+        }
+
+        .menu-grid {
+            display: grid;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 18px 0;
+            border-bottom: 1px solid #2a2a2a;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            padding-left: 15px;
+            border-bottom-color: #d4af37;
+        }
+
+        .menu-item:hover::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #d4af37;
+        }
+
+        .item-name {
+            font-size: 1.05em;
+            color: #e8e8e8;
+            font-weight: 400;
+            flex: 1;
+            letter-spacing: 0.5px;
+            line-height: 1.5;
+        }
+
+        .item-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3em;
+            color: #d4af37;
+            font-weight: 600;
+            margin-left: 20px;
+            white-space: nowrap;
+        }
+
+        .special-note {
+            background: linear-gradient(135deg, #2a2a1a 0%, #1a1a0a 100%);
+            border-left: 3px solid #d4af37;
+            padding: 20px;
+            margin: 25px 0;
+            font-size: 0.95em;
+            color: #ccc;
+            line-height: 1.7;
+            font-style: italic;
+        }
+
+        .timing {
+            text-align: center;
+            color: #b8964f;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .timing::before {
+            content: '⏰ ';
+        }
+
+        .footer {
+            background: #1a1a1a;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 2px solid #d4af37;
+            margin-top: 50px;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2em;
+            color: #d4af37;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+        }
+
+        .footer-address {
+            color: #888;
+            line-height: 1.8;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+
+        .footer-phone {
+            color: #d4af37;
+            font-size: 1.1em;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 0.85em;
+        }
+
+        .chef-special {
+            display: inline-block;
+            background: #d4af37;
+            color: #0a0a0a;
+            font-size: 0.7em;
+            padding: 4px 10px;
+            border-radius: 3px;
+            margin-left: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .ornament {
+            text-align: center;
+            color: #d4af37;
+            font-size: 1.2em;
+            margin: 30px 0;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 768px) {
+            .restaurant-logo {
+                font-size: 2.5em;
+                letter-spacing: 4px;
+            }
+            
+            .category-section {
+                padding: 30px 20px;
+            }
+            
+            .category-title {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="logo-container">
+            <h1 class="restaurant-logo">SHASTRI BHAVAN</h1>
+            <p class="restaurant-subtitle">PURE VEGETARIAN RESTAURANT</p>
+            <p class="tagline">Where Tradition Meets Excellence</p>
+        </div>
+        
+        <div class="welcome-message">
+            Welcome to Shastri Bhavan, where every dish tells a story of authentic vegetarian cuisine crafted with passion and tradition. We invite you to embark on a culinary journey through the finest flavors of North India, prepared with the freshest ingredients and served with warmth.
+            
+            <br><br>
+            
+            Experience the art of vegetarian dining at its finest.
+        </div>
+        
+        <button class="enter-btn" onclick="enterMenu()">EXPLORE MENU</button>
+        
+        <div class="contact-info-welcome">
+            Basavaprabhu Complex, 2nd Floor, Main Road Basavakalyan<br>
+            Karnataka 585327 | ☎ 86040 45404, 94839 75594
+        </div>
+    </div>
+
+    <div class="menu-wrapper" id="menuWrapper">
+        <div class="header">
+            <h1 class="header-logo">SHASTRI BHAVAN</h1>
+            <p class="header-tagline">PURE VEGETARIAN RESTAURANT</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchBox" class="search-box" placeholder="Search our culinary delights...">
+        </div>
+
+        <div class="category-tabs" id="categoryTabs"></div>
+
+        <div class="menu-container" id="menuContainer"></div>
+
+        <div class="footer">
+            <div class="footer-logo">SHASTRI BHAVAN</div>
+            <div class="footer-address">
+                Basavaprabhu Complex, 2nd Floor<br>
+                Above Reliance SMART Bazaar, next to Bank of Baroda<br>
+                Main Road Basavakalyan, Karnataka 585327
+            </div>
+            <div class="footer-phone">
+                ☎ 86040 45404 | 94839 75594
+            </div>
+            <div class="footer-note">
+                5% GST applicable on all items<br>
+                Takeaway & Home Delivery Services Available<br>
+                <br>
+                © 2026 Shastri Bhavan. All Rights Reserved.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function enterMenu() {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('menuWrapper').classList.add('active');
+        }
+
+        const menuData = {
+            "Bread Basket": {
+                items: [
+                    { name: "Tandoori Roti", price: 25 },
+                    { name: "Butter Roti", price: 30 },
+                    { name: "Missi Roti", price: 30 },
+                    { name: "Chapati", price: 40 },
+                    { name: "Pulka", price: 25 },
+                    { name: "Plain (Naan / Kulcha / Paratha)", price: 40 },
+                    { name: "Butter (Naan / Kulcha / Paratha)", price: 45 },
+                    { name: "Kulcha Onion", price: 60 },
+                    { name: "Kulcha Potato", price: 60 },
+                    { name: "Garlic Butter Naan", price: 60, special: true },
+                    { name: "Cheese Garlic Butter Naan", price: 70, special: true },
+                    { name: "Paratha Aloo", price: 115 },
+                    { name: "Kulcha (Paneer / Stuffed)", price: 60 },
+                    { name: "Butter Lachha Paratha", price: 70 },
+                    { name: "Pudina Paratha", price: 70 },
+                    { name: "Lachha Paratha", price: 70 },
+                    { name: "Roti Basket", price: 60 }
+                ]
+            },
+            "Sweet Sensations": {
+                items: [
+                    { name: "Gajar Halwa", price: 95, special: true },
+                    { name: "Gajar Halwa With Ice Cream", price: 125, special: true },
+                    { name: "Gulab Jamoon (2 Pcs)", price: 70 },
+                    { name: "Choice Of Ice Cream (2 Scoop)", price: 60 },
+                    { name: "Vanilla With Hot Chocolate", price: 110 },
+                    { name: "Delice And Nuts", price: 110 }
+                ]
+            },
+            "Beverages": {
+                timing: "7:00 AM to 11:30 AM",
+                items: [
+                    { name: "Soda 250 Ml", price: 25 },
+                    { name: "Soft Drinks 250 Ml", price: 28 },
+                    { name: "Jal Jeera", price: 40 },
+                    { name: "Water Bottle 1 Litre", price: 28 },
+                    { name: "Jal Jeera Soda", price: 40 },
+                    { name: "Bhejary Drink", price: 50 },
+                    { name: "Basavakalyan Coffee", price: 40, special: true },
+                    { name: "Nescafe", price: 40 },
+                    { name: "Shastri Chai", price: 30, special: true },
+                    { name: "Masala Tea", price: 25 },
+                    { name: "Green Tea", price: 30 },
+                    { name: "Lemon Tea", price: 25 },
+                    { name: "Black Tea", price: 20 },
+                    { name: "Bournvita", price: 20 },
+                    { name: "Hot Milk", price: 50 },
+                    { name: "Hot Badam Milk", price: 40 }
+                ]
+            },
+            "Paneer Specialties": {
+                items: [
+                    { name: "Paneer Tikka Masala", price: 230, special: true },
+                    { name: "Paneer Kheema Masala", price: 255 },
+                    { name: "Paneer Makhmali", price: 275, special: true },
+                    { name: "Palak Paneer", price: 210 },
+                    { name: "Kadai Paneer", price: 225 },
+                    { name: "Paneer Butter Masala", price: 220, special: true },
+                    { name: "Kaju Paneer Masala", price: 240 },
+                    { name: "Mutter Paneer", price: 220 },
+                    { name: "Paneer Lababdar", price: 235 },
+                    { name: "Paneer Chatpata", price: 255 },
+                    { name: "Paneer Kofta", price: 240 },
+                    { name: "Paneer Pyaza", price: 230 },
+                    { name: "Paneer Burji", price: 185 },
+                    { name: "Shahi Paneer", price: 210 },
+                    { name: "Paneer Panjabi", price: 210 },
+                    { name: "Paneer Patyala", price: 240 },
+                    { name: "Dhabha Paneer", price: 220 },
+                    { name: "Paneer Angara", price: 220 },
+                    { name: "Paneer Kurchan", price: 230 },
+                    { name: "Paneer Makhani", price: 220 },
+                    { name: "Dil Kush Paneer", price: 220 },
+                    { name: "Paneer Corn Masala", price: 240 },
+                    { name: "Paneer Pasanda", price: 230 },
+                    { name: "Paneer Toofani", price: 220 },
+                    { name: "Tawa Paneer", price: 210 },
+                    { name: "Dal Methi", price: 175 },
+                    { name: "Dal Palak", price: 175 },
+                    { name: "Dal Kolhapuri", price: 160 },
+                    { name: "Dal Fry", price: 140 },
+                    { name: "Dal Tadka", price: 150 },
+                    { name: "Dal Makhanj", price: 150 }
+                ]
+            },
+            "Noodles & Rice House": {
+                items: [
+                    { name: "Veg Noodle", price: 160 },
+                    { name: "Veg Hakka Noodle", price: 195 },
+                    { name: "Chilli Garlic Noodle", price: 210 },
+                    { name: "Mix Veg Noodles", price: 210 },
+                    { name: "Noodles (Paneer / Mushroom)", price: 210 },
+                    { name: "Veg Schezwan Noodles", price: 160 },
+                    { name: "Veg Fried Rice", price: 175 },
+                    { name: "Chilli Garlic Veg Fried Rice", price: 185 },
+                    { name: "Onion Chilli Garlic Fried Rice", price: 175 },
+                    { name: "Veg Schezwan Fried Rice", price: 195 },
+                    { name: "Triple Schezwan Fried Rice", price: 240, special: true },
+                    { name: "Fried Frice", price: 220 },
+                    { name: "Mushroom / Kaju / Paneer", price: 220 },
+                    { name: "American Chop Suey", price: 220 },
+                    { name: "Gravy Pan Fried Noodles", price: 210 }
+                ]
+            },
+            "Grain Gallery": {
+                items: [
+                    { name: "Veg Hydrabadi Biryani", price: 195, special: true },
+                    { name: "Peas Pulao", price: 195 },
+                    { name: "Mix Vegetable Pulao", price: 210 },
+                    { name: "Kashmiri Pulao", price: 230 },
+                    { name: "Kaju Pulao", price: 240 },
+                    { name: "Paneer Pulao", price: 255 },
+                    { name: "Steam Rice", price: 105 },
+                    { name: "Jeera Rice", price: 150 },
+                    { name: "Ghee Rice", price: 150 },
+                    { name: "Mitti Ghee Rice", price: 210 },
+                    { name: "Lemon Rice", price: 150 },
+                    { name: "Tomato Rice", price: 150 },
+                    { name: "Putanna Rice", price: 165 },
+                    { name: "Harabar Fried Rice", price: 165 },
+                    { name: "Masala Rice", price: 155 },
+                    { name: "Dal Khichdi", price: 185 },
+                    { name: "Dal khichdi With Tadka", price: 185 },
+                    { name: "Curd Rice", price: 140 }
+                ]
+            },
+            "Tandoori Classics": {
+                items: [
+                    { name: "Gulabi Kebab", price: 230 },
+                    { name: "Aloo Barwan", price: 210 },
+                    { name: "Corn Sheek Kebab", price: 230 },
+                    { name: "Mushroom Tikka", price: 255, special: true },
+                    { name: "Staffed Mushroom", price: 265 },
+                    { name: "Tandoori Baby Corn", price: 265 },
+                    { name: "Tandoori Gobi", price: 210 },
+                    { name: "Tandoori Aloo Dilnaz", price: 210 },
+                    { name: "Hera Bara Kabab", price: 210 },
+                    { name: "Vegetable Seekh Kabab", price: 230 },
+                    { name: "Soya Chop Tikka", price: 195 },
+                    { name: "Soya Malai Chop Tikka", price: 220 },
+                    { name: "Paneer Tikka", price: 220, special: true },
+                    { name: "Paneer Pudina Tikka", price: 255 },
+                    { name: "Paneer Malai Tikka", price: 255, special: true },
+                    { name: "Paneer Dilbag Kebab", price: 255 },
+                    { name: "Paneer Afgani Tikka", price: 240 },
+                    { name: "Multihani Paneer", price: 240 },
+                    { name: "Paneer Amritsari", price: 220 },
+                    { name: "Paneer Tikka Achari", price: 220 },
+                    { name: "Tandoori Vegetable Platter", price: 520, special: true }
+                ]
+            },
+            "Celestial Curries": {
+                items: [
+                    { name: "Paneer Chilli Gravy", price: 265 },
+                    { name: "Paneer Manchurian Gravy", price: 265 },
+                    { name: "Paneer 65 Gravy", price: 265 },
+                    { name: "Mushroom Chilli Gravy", price: 240 },
+                    { name: "Mushroom Manchurian Gravy", price: 240 },
+                    { name: "Mushroom 65 Gravy", price: 240 },
+                    { name: "Babycorn Chilli Gravy", price: 240 },
+                    { name: "Babycorn Manchurian Gravy", price: 240 },
+                    { name: "Gobi Chilli Gravy", price: 220 },
+                    { name: "Gobi Manchurian Gravy", price: 220 },
+                    { name: "Gobi 65 Gravy", price: 220 },
+                    { name: "Saucy Vegetable Stir Fried", price: 220 },
+                    { name: "Vegetable Hot Garlic Sauce", price: 220 },
+                    { name: "Veg Balls In Soya Ginger Sauce", price: 220 },
+                    { name: "Sweet & Sour Vegetables", price: 220 }
+                ]
+            },
+            "Flavors of North": {
+                items: [
+                    { name: "Vegetable Kurma", price: 210 },
+                    { name: "Veg Makhanwala", price: 195 },
+                    { name: "Rajma Masala", price: 175 },
+                    { name: "Babycorn Masala", price: 240 },
+                    { name: "Baby Aloo Kashmiri", price: 185 },
+                    { name: "Mushroom Tikka Masala", price: 255 },
+                    { name: "Nargies Kofta", price: 195 },
+                    { name: "Dhal Thadka", price: 175 },
+                    { name: "Kadai Mushroom", price: 240 },
+                    { name: "Mix Veg.", price: 210 },
+                    { name: "Kadai Veg.", price: 230 },
+                    { name: "Kadai Veg With White Gravy", price: 240 },
+                    { name: "Kaju Kurma", price: 210 },
+                    { name: "Tawa Veg.", price: 230 },
+                    { name: "Channa Masala", price: 160 },
+                    { name: "Bhindi Masala", price: 160 },
+                    { name: "Cheese Tomato", price: 210 },
+                    { name: "Palak Corn", price: 230 },
+                    { name: "Vegetable Kolhapuri", price: 220 },
+                    { name: "Vegetable Jaipuri", price: 240 },
+                    { name: "Vegetable Jalfrezi", price: 255 },
+                    { name: "Vegetable Patiyala", price: 265 },
+                    { name: "Vegetable Hydrabadi", price: 220 },
+                    { name: "Vegetable Kofta", price: 240 },
+                    { name: "Malai Kofta", price: 210, special: true },
+                    { name: "Shahi Malai Kofta", price: 255, special: true },
+                    { name: "Methi Butter Malai", price: 240 },
+                    { name: "Methi Chaman", price: 210 },
+                    { name: "Jeera Aloo", price: 185 },
+                    { name: "Dum Aloo Panjabi", price: 230 },
+                    { name: "Green Peas Masala", price: 185 },
+                    { name: "Bhindi Fry", price: 210 }
+                ]
+            },
+            "Salad Bar": {
+                items: [
+                    { name: "Green Salad", price: 60 },
+                    { name: "Cucumber Salad", price: 60 },
+                    { name: "Tossed Salad", price: 100 },
+                    { name: "Sprouts Salad", price: 70 },
+                    { name: "Mix Raita / Pineapple Raita", price: 60 },
+                    { name: "Raita (Cucumber / Boondi)", price: 50 },
+                    { name: "Roasted Papad / Fried Papad", price: 20 },
+                    { name: "Masala Papad", price: 30 },
+                    { name: "Curd", price: 60 }
+                ]
+            },
+            "Spice Route": {
+                items: [
+                    { name: "Veg Crispy", price: 185 },
+                    { name: "Crispy Corn", price: 165 },
+                    { name: "Crispy Vegetable Salt & Pepper", price: 185 },
+                    { name: "Honey Chilli Potato", price: 165, special: true },
+                    { name: "Vert Peri French Fry", price: 125 },
+                    { name: "Veg Spring Roll", price: 265 },
+                    { name: "Veg Doster Chilli", price: 185 },
+                    { name: "Veg Green Chilli", price: 190 },
+                    { name: "Vegetable Lollypop", price: 195 },
+                    { name: "Veg Manchurian Dry", price: 210 },
+                    { name: "Veg Red Pepper Dry", price: 190 },
+                    { name: "Paneer Papper Dry", price: 210 },
+                    { name: "Pan Fried Veg", price: 210 },
+                    { name: "Chinese Chopsy", price: 210 },
+                    { name: "Mushroom Chilli / Manchurian / 65", price: 230 },
+                    { name: "Babycorn Chilli / Manchurian / 65", price: 240 },
+                    { name: "Gobi Chilli / Manchurian / 65", price: 195 },
+                    { name: "Paneer Chilli / Manchurian / 65", price: 240 },
+                    { name: "Crispy Corn Bellpepper Dry", price: 220 },
+                    { name: "Therad Paneer", price: 241 },
+                    { name: "Soya Bean Chilli", price: 185 },
+                    { name: "Soya Bean Manchurian", price: 195 },
+                    { name: "Paneer Satay", price: 270 },
+                    { name: "Paneer Majistic", price: 255 },
+                    { name: "Schezwan Paneer", price: 240 },
+                    { name: "Dragon Paneer", price: 240 },
+                    { name: "Cheese Balls", price: 255 }
+                ]
+            },
+            "Soup Spot": {
+                items: [
+                    { name: "Cream Of Tomato", price: 115 },
+                    { name: "Cream Of Mushroom", price: 115 },
+                    { name: "Cream Of Palak", price: 115 },
+                    { name: "Veg Manchow", price: 115 },
+                    { name: "Veg Hot & Sour", price: 115 },
+                    { name: "Veg Sweet Corn", price: 115 },
+                    { name: "Veg Clear Soup", price: 115 },
+                    { name: "Veg Hot Garlic Soup", price: 115 },
+                    { name: "Veg Lemon Coriander", price: 115 }
+                ]
+            },
+            "Dosa Mania & South Indian": {
+                timing: "7:00 AM to 11:30 AM",
+                items: [
+                    { name: "Idli (2 No's)", price: 60 },
+                    { name: "Idli (1 No's)", price: 40 },
+                    { name: "Pudi Ghee Idli 2 Nos", price: 80 },
+                    { name: "Pudi Ghee Idli 1 Nos", price: 40 },
+                    { name: "Rava Idli (2 No's)", price: 60 },
+                    { name: "Rava Idli (1 No's)", price: 35 },
+                    { name: "Button Idli", price: 70 },
+                    { name: "Thatte Idli (1 No's)", price: 60 },
+                    { name: "Pudi Ghee Thatte Idli (1 No's)", price: 60 },
+                    { name: "Idli Vada (1 No's)", price: 60 },
+                    { name: "Idli Vada (2 Idli & 1 Vada)", price: 80 },
+                    { name: "Vada Sambar (two Vada)", price: 60 },
+                    { name: "Dhai Vada (1 No's)", price: 60 },
+                    { name: "Susala", price: 60 },
+                    { name: "Poori Bhaji (2 No's)", price: 70 },
+                    { name: "Veg Bath", price: 60 },
+                    { name: "Veg Bath Single", price: 40 },
+                    { name: "Upma", price: 60 },
+                    { name: "Sheera", price: 60 },
+                    { name: "Avalakki (Poha)", price: 60 },
+                    { name: "Upma Avalakki (Poha)", price: 90 },
+                    { name: "Chow Chow Bath", price: 80 },
+                    { name: "Plain Dosa", price: 60 },
+                    { name: "Masala Dosa", price: 60, special: true },
+                    { name: "Butter Plain Dosa", price: 70 },
+                    { name: "Butter Masala Dosa", price: 80, special: true },
+                    { name: "Onion Plain Dosa", price: 70 },
+                    { name: "Onion Masala Dosa", price: 80 },
+                    { name: "Mysore Masala Dosa", price: 75 },
+                    { name: "Mysore Paneer Dosa", price: 90 },
+                    { name: "Ghee Roast Dosa", price: 80 },
+                    { name: "Paneer Dosa", price: 90 },
+                    { name: "Paper Plain Dosa", price: 85 },
+                    { name: "Paper Masala Dosa", price: 90 },
+                    { name: "Rava Plain Dosa", price: 60 },
+                    { name: "Rava Masala Dosa", price: 70 },
+                    { name: "Onion Rava Plain Dosa", price: 70 },
+                    { name: "Onion Rava Masala Dosa", price: 70 },
+                    { name: "Set Dosa", price: 80 },
+                    { name: "Mushroom Dosa", price: 80 },
+                    { name: "Open Dosa", price: 70 },
+                    { name: "Uttappam Plain", price: 60 },
+                    { name: "Uttappam Onion / Tomato", price: 70 },
+                    { name: "Uttappam Vegetable / Carrot", price: 70 },
+                    { name: "Mix Uttappam", price: 70 }
+                ]
+            },
+            "North Indian Thali": {
+                note: "2 Roti Wheat or Tandoori, Matar Masala, Paneer Sabji, Jamun, Gobi Manchurian, Soup, Daal, Jeera Rice, Papad, Onion Salad",
+                timing: "7:00 AM to 11:30 AM",
+                items: [
+                    { name: "North Indian Thali", price: 250, special: true }
+                ]
+            }
+        };
+
+        const container = document.getElementById('menuContainer');
+        const searchBox = document.getElementById('searchBox');
+        const categoryTabs = document.getElementById('categoryTabs');
+
+        Object.keys(menuData).forEach(function(category, index) {
+            const tab = document.createElement('button');
+            tab.className = 'category-tab' + (index === 0 ? ' active' : '');
+            tab.textContent = category;
+            tab.onclick = function() {
+                scrollToCategory(category);
+            };
+            categoryTabs.appendChild(tab);
+        });
+
+        function renderMenu(searchTerm) {
+            searchTerm = searchTerm || '';
+            container.innerHTML = '';
+            
+            Object.keys(menuData).forEach(function(category) {
+                const data = menuData[category];
+                const section = document.createElement('div');
+                section.className = 'category-section';
+                section.id = category.replace(/\s+/g, '-');
+                
+                let html = '<h2 class="category-title">' + category + '</h2>';
+                
+                if (data.timing) {
+                    html += '<div class="timing">' + data.timing + '</div>';
+                }
+                
+                if (data.note) {
+                    html += '<div class="special-note"><strong>Includes:</strong> ' + data.note + '</div>';
+                }
+                
+                const items = data.items.filter(function(item) {
+                    return item.name.toLowerCase().indexOf(searchTerm.toLowerCase()) !== -1;
+                });
+                
+                if (items.length > 0) {
+                    html += '<div class="menu-grid">';
+                    items.forEach(function(item) {
+                        html += '<div class="menu-item">';
+                        html += '<span class="item-name">' + item.name;
+                        if (item.special) {
+                            html += '<span class="chef-special">SIGNATURE</span>';
+                        }
+                        html += '</span>';
+                        html += '<span class="item-price">₹' + item.price + '</span>';
+                        html += '</div>';
+                    });
+                    html += '</div>';
+                    
+                    section.innerHTML = html;
+                    container.appendChild(section);
+                    
+                    const ornament = document.createElement('div');
+                    ornament.className = 'ornament';
+                    ornament.innerHTML = '◆ ◆ ◆';
+                    container.appendChild(ornament);
+                }
+            });
+        }
+
+        searchBox.addEventListener('input', function(e) {
+            renderMenu(e.target.value);
+        });
+
+        function scrollToCategory(category) {
+            const element = document.getElementById(category.replace(/\s+/g, '-'));
+            if (element) {
+                const offset = 250;
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+            
+            const tabs = document.querySelectorAll('.category-tab');
+            tabs.forEach(function(tab) {
+                tab.classList.remove('active');
+                if (tab.textContent === category) {
+                    tab.classList.add('active');
+                }
+            });
+        }
+
+        renderMenu();
+    </script>
+</body>
+</html>
